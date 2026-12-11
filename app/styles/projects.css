@@ -1,3 +1,5 @@
+/* Project postcard grid, dialogs, and the no-script fallback. */
+
 .work > .wrap { max-width: 1240px; }
 .work .section-heading { position: relative; z-index: 4; }
 .work #work-title span { color: var(--accent); }
@@ -283,6 +285,7 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   .project-dialog[open]::backdrop { animation: postcard-backdrop .3s ease-out both; }
   .project-dialog[open][data-closing]::backdrop { animation: postcard-backdrop .28s ease-in reverse both; }
   .project-dialog[open] .project-detail-copy { animation: postcard-unfold .46s .16s cubic-bezier(.2,.75,.23,1) both; }
+  .project-dialog[open] .project-detail-copy h3 { animation: var(--heading-rise) .16s backwards; }
 }
 
 @keyframes postcard-drift {

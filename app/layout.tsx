@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "./globals.css";
-import "./projects.css";
-import "./sky.css";
-import "./experience.css";
-import "./fall.css";
+import "./styles/globals.css";
+import "./styles/projects.css";
+import "./styles/sky.css";
+import "./styles/experience.css";
+import "./styles/fall.css";
 
 export const metadata: Metadata = {
   title: "Aswin Panengal — Portfolio Reel",

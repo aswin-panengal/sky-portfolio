@@ -1,3 +1,5 @@
+/* Cloud layers for the hero, descent, and footer. */
+
 .sky-descent { position: relative; }
 .sky-descent > section { position: relative; }
 
@@ -40,6 +42,26 @@
   opacity: var(--cloud-opacity);
   animation: sky-cloud-rise var(--cloud-duration) linear var(--cloud-delay) infinite;
 }
+
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 83%, transparent);
+}
+
+.hero-sky .hero-clouds {
+  --cloud-image: url("/images/sky-cloud-bank.webp");
+  --cloud-duration: 32s;
+  --cloud-travel: -112px;
+  --cloud-opacity: .52;
+}
+
+.hero-clouds span:nth-child(1) { --cloud-left: -12%; --cloud-top: 35%; --cloud-width: max(48vw, 360px); --cloud-delay: -16s; }
+.hero-clouds span:nth-child(2) { --cloud-left: 62%; --cloud-top: 28%; --cloud-width: max(48vw, 300px); --cloud-delay: -10s; --cloud-flip: -1; }
+.hero-clouds span:nth-child(3) { --cloud-left: 15%; --cloud-top: 75%; --cloud-width: max(62vw, 460px); --cloud-delay: -21s; --cloud-image: url("/images/sky-cloud-wisp.webp"); }
+.hero-clouds span:nth-child(4) { --cloud-left: 62%; --cloud-top: 84%; --cloud-width: max(53vw, 360px); --cloud-delay: -14s; }
 
 .sky-clouds-distant {
   --cloud-image: url("/images/sky-cloud-wisp.webp");
@@ -103,16 +125,18 @@
   100% { translate: 26px var(--cloud-travel); opacity: 0; }
 }
 
-@supports (animation-timeline: scroll()) {
-  .sky-clouds {
-    animation: sky-cloud-depth auto linear both;
-    animation-timeline: scroll(root block);
+@media (min-width: 701px) and (pointer: fine) {
+  @supports (animation-timeline: scroll()) {
+    .sky-backdrop > .sky-clouds {
+      animation: sky-cloud-depth auto linear both;
+      animation-timeline: scroll(root block);
+    }
   }
+}
 
-  @keyframes sky-cloud-depth {
-    from { transform: translateY(calc(-1 * var(--layer-travel))); }
-    to { transform: translateY(var(--layer-travel)); }
-  }
+@keyframes sky-cloud-depth {
+  from { transform: translateY(calc(-1 * var(--layer-travel))); }
+  to { transform: translateY(var(--layer-travel)); }
 }
 
 @media (max-width: 700px) {
@@ -123,6 +147,10 @@
   .sky-clouds-twilight span { width: max(var(--cloud-width), 95vw); }
   .sky-clouds-twilight span:nth-child(2) { left: 46%; }
   .sky-backdrop::after { background: linear-gradient(90deg, #fff1, #fff7 45% 56%, #fff1); }
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+  .sky-descent .sky-clouds { mask-image: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

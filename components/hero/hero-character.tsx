@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { portrait } from "../content/portfolio";
+import { portrait } from "../../content/portfolio";
 import { HeroYoyo } from "./hero-yoyo";
 
 export function HeroCharacter() {

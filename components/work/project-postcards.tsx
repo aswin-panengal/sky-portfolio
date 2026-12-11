@@ -2,8 +2,12 @@
 
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
-import type { Project } from "../content/portfolio";
-import { Icon } from "./icon";
+import type { Project } from "../../content/portfolio";
+import { Icon } from "../shared/icon";
+
+// Match the three-column, stacked, and short landscape layouts in projects.css.
+const postcardSizes = "(min-width: 540px) and (max-height: 480px) 30vw, (max-width: 520px) 85vw, (max-width: 700px) 440px, (max-width: 1300px) 32vw, 420px";
+const detailSizes = "(max-width: 539px) calc(100vw - 56px), (max-width: 620px) and (min-height: 481px) calc(100vw - 56px), (max-width: 992px) 54vw, 505px";
 
 type Selection = { project: Project; trigger: HTMLButtonElement };
 
@@ -81,7 +85,7 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
             >
               <span className="postcard-paper">
                 <span className="postcard-picture">
-                  <Image {...project.image} alt="" unoptimized />
+                  <Image {...project.image} alt="" sizes={postcardSizes} />
                 </span>
                 <span className="postcard-caption">
                   <span className="postcard-category">{project.category}</span>
@@ -117,7 +121,7 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
               <Icon name="close" />
             </button>
             <div className="project-detail-picture">
-              <Image {...selection.project.image} alt={selection.project.image.alt} unoptimized />
+              <Image {...selection.project.image} alt={selection.project.image.alt} sizes={detailSizes} />
             </div>
             <div className="project-detail-copy">
               <p className="postcard-category">{selection.project.category}</p>

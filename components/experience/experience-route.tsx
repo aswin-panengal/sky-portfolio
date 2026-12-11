@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
-import { experience } from "../content/portfolio";
+import { experience } from "../../content/portfolio";
 import { experiencePath, experiencePathSize, experienceWaypoints } from "./experience-path";
+import { SectionTitle } from "../shared/section-title";
 
 const { width, height } = experiencePathSize;
 const route = experiencePath(width, height);
@@ -19,8 +20,8 @@ export function ExperienceRoute() {
   return (
     <section className="experience wrap" id="experience" aria-labelledby="experience-title">
       <header>
-        <p className="section-label">Work &amp; study</p>
-        <h2 id="experience-title" data-text-reveal="rise">Experience<span>.</span></h2>
+        <p className="section-label" data-text-reveal="copy">Work &amp; study</p>
+        <SectionTitle id="experience-title" lines={[{ text: "Experience", accent: "." }]} />
       </header>
 
       <div className="experience-map">
@@ -29,6 +30,9 @@ export function ExperienceRoute() {
             <mask id="experience-route-mask">
               <path className="experience-route-reveal" d={route} />
             </mask>
+            <clipPath id="experience-mobile-clip">
+              <rect className="experience-mobile-reveal" />
+            </clipPath>
           </defs>
           <path className="experience-track" d={route} vectorEffect="non-scaling-stroke" />
           <path className="experience-trace" d={route} vectorEffect="non-scaling-stroke" mask="url(#experience-route-mask)" />

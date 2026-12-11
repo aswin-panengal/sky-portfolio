@@ -1,35 +1,45 @@
-# Aswin Panengal — Portfolio Reel
+# Aswin Panengal Portfolio Reel
 
-This standalone Next.js portfolio is the recording surface for the reel.
+A one-page Next.js portfolio with a scroll-driven character, project postcards, an experience flight path, and a footer mini-game.
 
-## Local preview
+## Run locally
 
-With Node.js 20.9 or newer:
+Use Node.js 20.9 or later.
 
-```powershell
-npm.cmd ci
-npm.cmd run dev -- --port 3127
+```sh
+npm ci
+npm run dev -- --port 3127
 ```
 
-Open [http://127.0.0.1:3127](http://127.0.0.1:3127). On macOS or Linux, use `npm` in place of `npm.cmd`.
+Open [http://127.0.0.1:3127](http://127.0.0.1:3127).
 
-## Editing the portfolio
+## Repository layout
 
-- [app/page.tsx](app/page.tsx) lays out the page. [content/portfolio.ts](content/portfolio.ts) holds the projects, experience, and contact details.
-- [components/hero-yoyo.tsx](components/hero-yoyo.tsx) handles the draggable yo-yo. [components/falling-character.tsx](components/falling-character.tsx) follows scroll positions and hands off to the footer landing. [components/fall-artwork.ts](components/fall-artwork.ts) lists the sprites and blends them on the canvas.
-- [components/project-postcards.tsx](components/project-postcards.tsx) handles the Work cards and their detail views. The Drift 68 cover comes from the [project repository](https://github.com/aswin-panengal/drift-68/blob/main/public/drift-cover.webp).
-- [components/experience-path.ts](components/experience-path.ts) defines the Experience flight path. [components/experience-flight.ts](components/experience-flight.ts) moves the plane and reveals the skills as it passes each stop.
+| Path | Responsibility |
+| --- | --- |
+| [app/](app/) | Next.js routing, page composition, metadata, and the site icon |
+| [app/styles/](app/styles/) | Global styles and the shared sky, project, experience, and descent layers |
+| [components/hero/](components/hero/) | Portrait, draggable yo-yo, and a two-stage title reveal |
+| [components/about/](components/about/) | About copy, GSAP text animation, and code illustrations |
+| [components/work/](components/work/) | Project cards and keyboard-accessible detail dialogs |
+| [components/experience/](components/experience/) | Route geometry, plane animation, and skill stops |
+| [components/descent/](components/descent/) | Scroll measurement, trajectory, and canvas artwork |
+| [components/contact/](components/contact/) | Contact footer, landing markup, back-to-top link, and Dino runner |
+| [components/shared/](components/shared/) | Shared icons, headings, text reveals, and yo-yo artwork |
+| [content/portfolio.ts](content/portfolio.ts) | Profile, projects, and experience entries |
+| [public/](public/) | Images, self-hosted fonts, and font licenses |
 
-## Preview hosting and search indexing
+The descent reads section positions from `#about`, `#work`, `#experience`, and `#contact`. When changing the experience entries, keep them aligned with the waypoints in [experience-path.ts](components/experience/experience-path.ts). The Drift 68 cover comes from its [project repository](https://github.com/aswin-panengal/drift-68/blob/main/public/drift-cover.webp).
 
-Record locally or use a separate Vercel project such as `aswin-portfolio-reel` on its preview URL. Vercel serves `aswinpanengal.me` and `www.aswinpanengal.me` from the original `aswin-portfolio` project.
+## Production checks
 
-The reel sets `noindex, nofollow` in the HTML metadata in [app/layout.tsx](app/layout.tsx) and the `X-Robots-Tag` response header in [next.config.ts](next.config.ts). The header also covers public assets. Search crawlers need to be able to fetch the page to read these directives. [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
-
-## Checks
-
-```powershell
-npm.cmd run lint
-npm.cmd run typecheck
-npm.cmd run build
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm start -- --hostname 127.0.0.1 --port 3127
 ```
+
+The default production start command listens on all interfaces for Node.js hosting. It also runs on Vercel using the Next.js preset with no application environment variables. On Windows, use `npm.cmd` if PowerShell blocks the `npm.ps1` shim.
+
+The reel?s [Vercel project](https://sky-portfolio-six.vercel.app/) is separate from the original portfolio at `aswinpanengal.me`. The reel sends `noindex, nofollow` in HTML metadata and HTTP headers, including for static assets. The legacy `/portfolio` path redirects to `/`.

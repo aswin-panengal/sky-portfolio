@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef } from "react";
 
 const motionPreference = "(prefers-reduced-motion: no-preference)";
+const compactViewport = "(max-width: 700px), (pointer: coarse)";
 
 export function AboutStatement({ text }: { text: string }) {
   const statementRef = useRef<HTMLParagraphElement>(null);
@@ -25,30 +26,35 @@ export function AboutStatement({ text }: { text: string }) {
 
         const media = gsap.matchMedia();
         revert = () => media.revert();
-        media.add(motionPreference, () => {
+        media.add({ motion: motionPreference, compact: compactViewport }, ({ conditions }) => {
+          if (!conditions?.motion) return;
           const styles = getComputedStyle(statement);
           const accent = styles.getPropertyValue("--about-accent").trim();
           const restColor = styles.color;
+          // Animate whole words on touch screens to keep scroll-time paint work small.
+          const textTargets = conditions.compact ? statement.querySelectorAll(".statement-chunk") : letters;
+          const accentMotion = conditions.compact ? {} : {
+            scale: 1.12,
+            rotation: gsap.utils.wrap([-4, 2, -2, 4, 1, -3, 3]),
+            textShadow: `0 0 0.045em ${accent}`,
+          };
+          const resetMotion = conditions.compact ? {} : { scale: 1, rotation: 0, textShadow: "0 0 0 transparent" };
           const sweep = 1.6;
           const pulse = 0.12;
           const stagger = { amount: sweep, from: "start" } as const;
           const timeline = gsap.timeline({ paused: true });
 
           timeline
-            .fromTo(letters, { color: "#666" }, {
+            .fromTo(textTargets, { color: "#666" }, {
               color: accent,
-              scale: 1.12,
-              rotation: gsap.utils.wrap([-4, 2, -2, 4, 1, -3, 3]),
-              textShadow: `0 0 0.045em ${accent}`,
+              ...accentMotion,
               duration: pulse,
               ease: "power1.out",
               stagger,
             }, 0)
-            .to(letters, {
+            .to(textTargets, {
               color: restColor,
-              scale: 1,
-              rotation: 0,
-              textShadow: "0 0 0 transparent",
+              ...resetMotion,
               duration: 0.16,
               ease: "power1.inOut",
               stagger,
@@ -110,7 +116,7 @@ export function AboutStatement({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <p className="about-statement" ref={statementRef}>
+    <p className="about-statement" data-text-reveal="copy" ref={statementRef}>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {text.split(" ").map((word, index) => (

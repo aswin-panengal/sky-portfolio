@@ -1,4 +1,4 @@
-import { portrait } from "../content/portfolio";
+import { portrait } from "../../content/portfolio";
 
 export const canvasWidth = 520;
 export const canvasHeight = Math.round(canvasWidth * portrait.height / portrait.width);
@@ -60,9 +60,17 @@ export function paintPortrait(
       context.setTransform(canvasWidth / portrait.width, 0, 0, canvasHeight / portrait.height, canvasPad, 0);
       context.clip(silhouette);
     }
+    const shiftY = offsetY * canvasHeight;
+    const flex = headShift + (cutSeated && !incoming ? 0 : bend);
+    if (progress === 0 && flex === 0) {
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.drawImage(image, canvasPad, shiftY, canvasWidth, canvasHeight);
+      context.restore();
+      return;
+    }
+
     context.globalCompositeOperation = incoming ? "lighter" : "source-over";
     const ratio = image.naturalHeight / canvasHeight;
-    const shiftY = offsetY * canvasHeight;
     // Horizontal bands let the silhouette bend and blend without stretching the whole sprite.
     const band = progress === 0 ? 28 : 10;
     for (let top = 0; top < canvasHeight; top += band) {
@@ -76,7 +84,6 @@ export function paintPortrait(
       const drawHeight = Math.min(top + height - drawTop, canvasHeight - sourceTop);
       if (drawHeight <= 0) continue;
       context.globalAlpha = alpha;
-      const flex = headShift + (cutSeated && !incoming ? 0 : bend);
       const shift = bendAt(row, flex);
       const shear = (bendAt((top + height) / canvasHeight, flex) - shift) / height;
       context.setTransform(1, 0, shear, 1, canvasPad + shift - shear * top, 0);

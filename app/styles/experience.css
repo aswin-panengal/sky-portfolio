@@ -1,3 +1,5 @@
+/* The experience map and flight-stop states. */
+
 .experience {
   --flight-ink: #183852;
   --flight-muted: #425e74;
@@ -7,7 +9,7 @@
   padding-block: clamp(64px, 8vw, 115px);
 }
 
-.experience h2 span { color: var(--flight-accent); }
+.experience h2 .heading-accent { color: var(--flight-accent); }
 
 .experience-map {
   --route-gap: clamp(36px, 6vw, 78px);
@@ -176,8 +178,9 @@
   .experience-place { --copy-delay: .22; }
 
   .experience-map[data-flight-motion] .experience-word > span {
-    --reveal: clamp(0, calc((var(--arrival, 0) - var(--word-index) * .048) * 2.8), 1);
-    transform: translateY(calc((1 - var(--reveal)) * 115%));
+    --reveal: clamp(0, calc((var(--arrival, 0) - var(--word-index) * .055) * 1.6), 1);
+    --eased-reveal: calc(var(--reveal) * var(--reveal) * (3 - 2 * var(--reveal)));
+    transform: translateY(calc((1 - var(--eased-reveal)) * 115%));
   }
 
   .experience-map[data-flight-motion] .experience-detail {
@@ -205,6 +208,10 @@
 
 @media (max-width: 760px) {
   .experience-map { --route-gap: 55px; }
+  .experience-trace {
+    mask: none;
+    clip-path: url(#experience-mobile-clip);
+  }
   .experience-stops { grid-auto-rows: minmax(330px, 1fr); }
   .experience-stop,
   .experience-stop:nth-child(even) {

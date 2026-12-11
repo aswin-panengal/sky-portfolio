@@ -1,3 +1,5 @@
+/* The fixed descent figure, wind, and footer landing. */
+
 .fall-layer {
   position: fixed;
   z-index: 6;
@@ -49,6 +51,15 @@
   transform-origin: 50% 100%;
   filter: drop-shadow(0 6px 9px #0003);
   will-change: transform;
+}
+.fall-layer[data-airborne] > :is(.fall-figure, .fall-air) {
+  --fall-drift-x: calc(3px * var(--fall-drift-strength, 0));
+  --fall-drift-y: calc(6px * var(--fall-drift-strength, 0));
+  animation: fall-hover-drift 3.8s ease-in-out infinite;
+}
+@keyframes fall-hover-drift {
+  0%, 100% { translate: calc(-0.6 * var(--fall-drift-x)) calc(-0.65 * var(--fall-drift-y)); }
+  68% { translate: var(--fall-drift-x) var(--fall-drift-y); }
 }
 .fall-portrait { position: absolute; top: 0; height: 100%; }
 .fall-yoyo { left: var(--fall-hand-x, 7.42%); top: var(--fall-hand-y, 37.03%); }
@@ -105,6 +116,14 @@
 }
 @media (max-width: 700px) {
   .fall-landing { --fall-floor-x: 58%; height: clamp(150px, max(43vw, 18svh), 224px); margin-top: 5px; }
+}
+@media (max-width: 700px), (pointer: coarse) {
+  .fall-layer[data-airborne] > :is(.fall-figure, .fall-air) {
+    --fall-drift-x: calc(2px * var(--fall-drift-strength, 0));
+    --fall-drift-y: calc(4px * var(--fall-drift-strength, 0));
+  }
+  .fall-layer .fall-figure { filter: none; }
+  .fall-yoyo .yoyo-line { animation-name: fall-yoyo-sway; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fall-layer, .fall-landing { display: none; }

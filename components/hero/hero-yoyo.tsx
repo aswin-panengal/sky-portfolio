@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type PointerEvent } from "react";
-import { YoyoSpool } from "./yoyo-spool";
+import { YoyoSpool } from "../shared/yoyo-spool";
 
 type Pose = { angle: number; length: number };
 type Grab = { pointerId: number; offsetX: number; offsetY: number };
